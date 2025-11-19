@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Perhitungan Gizi - Gizalyze</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR (SAMA, HANYA ACTIVE-NYA GANTI) -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <div class="nav-brand">
+          <img src="gizalyze-logo.jpg" alt="Logo Gizalyze" class="nav-logo" />
+          <span class="nav-brand-text">Gizalyze</span>
+        </div>
+      </div>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="nav-right">
+        <nav class="nav-menu">
+          <a href="index.html">Beranda</a>
+          <a href="perhitungan.html" class="active">Perhitungan</a>
+          <a href="tracking.html">Tracking Asupan</a>
+        </nav>
+
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1 class="page-title">1) Data Diri &amp; Kalkulator IMT</h1>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="usia">Umur (tahun)</label>
+          <input type="number" id="usia" class="input-control" min="1" max="120" />
+        </div>
+
+        <div class="form-group">
+          <label for="jenisKelamin">Jenis Kelamin</label>
+          <select id="jenisKelamin" class="input-control">
+            <option value="">Pilih jenis kelamin</option>
+            <option value="pria">Laki-laki</option>
+            <option value="wanita">Perempuan</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="tinggi">Tinggi (cm)</label>
+          <input type="number" id="tinggi" class="input-control" min="50" max="250" />
+        </div>
+
+        <div class="form-group">
+          <label for="berat">Berat (kg)</label>
+          <input type="number" id="berat" class="input-control" min="10" max="300" />
+        </div>
+
+        <div class="form-group form-group-wide">
+          <label for="aktivitas">Aktivitas Harian</label>
+          <select id="aktivitas" class="input-control">
+            <option value="">Pilih tingkat aktivitas</option>
+            <option value="1.2">Sedentary (jarang aktivitas)</option>
+            <option value="1.375">Ringan (1–3x/minggu)</option>
+            <option value="1.55">Sedang (3–5x/minggu)</option>
+            <option value="1.725">Berat (6–7x/minggu)</option>
+            <option value="1.9">Sangat berat (kerja fisik)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="button-row">
+        <button id="btnHitung" class="btn btn-primary">Hitung</button>
+        <button id="btnResetData" class="btn btn-outline">Reset Data Diri</button>
+      </div>
+
+      <div class="result-grid">
+        <div class="result-box">
+          <div class="result-label">IMT (BMI)</div>
+          <div class="result-value" id="imtValue">-</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Status Gizi</div>
+          <div class="result-value" id="statusGizi">-</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Estimasi Energi (TDEE)</div>
+          <div class="result-value" id="tdeeValue">- kkal/hari</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">2) BBI dan Kebutuhan zat gizi harian</h2>
+
+      <div class="result-grid">
+        <div class="result-box">
+          <div class="result-label">BBI</div>
+          <div class="result-value" id="bbiValue">- kg</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">BBI (IMT 22)</div>
+          <div class="result-value" id="bbi22Value">- kg</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Protein (target)</div>
+          <div class="result-value" id="proteinTargetValue">- g/hari</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Lemak (target)</div>
+          <div class="result-value" id="lemakTargetValue">- g/hari</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Karbohidrat (target)</div>
+          <div class="result-value" id="karboTargetValue">- g/hari</div>
+        </div>
+      </div>
+
+      <p class="help-text">
+        Target makro ini akan dipakai di halaman <strong>Tracking Asupan</strong> untuk
+        membandingkan asupan harian dengan kebutuhanmu.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    &copy; 2025 Gizalyze &mdash; Analisis Gizi.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

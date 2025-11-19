@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Tracking Asupan Harian - Gizalyze</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- CSS UTAMA -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-inner">
+    <!-- BRAND + LOGO -->
+    <div class="nav-brand">
+      <img src="gizalyze-logo.jpg" alt="Logo Gizalyze" class="nav-logo">
+      <span class="nav-brand-text">Gizalyze</span>
+    </div>
+
+    <!-- MENU -->
+    <nav class="nav-menu">
+      <a href="index.html">Beranda</a>
+      <a href="perhitungan.html">Perhitungan</a>
+      <a href="tracking.html" class="active">Tracking Asupan</a>
+    </nav>
+  </div>
+</header>
+
+
+<main class="container tracking-page">
+  <section class="card tracking-card">
+    <div class="card-header">
+      <h1>3) Tracking Harian Asupan Makanan</h1>
+      <button id="btnResetAsupan" class="btn btn-outline">Reset Asupan</button>
+    </div>
+
+    <div class="grid-2">
+      <!-- KIRI: PILIH MAKANAN -->
+      <div class="subcard">
+        <div class="form-group">
+          <label for="pilihMakanan">Pilih Makanan</label>
+
+            <!-- select asli disembunyikan untuk dipakai JS saja -->
+            <select id="pilihMakanan" class="hidden-select"></select>
+
+            <!-- dropdown custom -->
+            <div class="custom-select">
+            <div class="select-selected" id="selectedMakanan"></div>
+       <div class="select-items select-hide" id="dropdownMakanan"></div>
+  </div>
+</div>
+
+
+        <div class="form-group">
+          <label for="jumlahGram">Jumlah (gram)</label>
+          <input type="number" id="jumlahGram" placeholder="mis: 150">
+        </div>
+
+        <button id="btnTambahAsupan" class="btn btn-primary btn-full">Tambah</button>
+
+        <p class="field-hint">
+          Komposisi gizi menggunakan nilai rata-rata per 100 g. Cukup pilih makanan dan
+          masukkan jumlah gram, sistem akan menghitung energi dan zat gizi lain secara otomatis.
+        </p>
+      </div>
+
+      <!-- KANAN: TABEL + PROGRESS -->
+      <div class="subcard">
+        <div class="table-wrapper">
+          <table class="tracking-table">
+            <thead>
+              <tr>
+                <th>Makanan</th>
+                <th>Gram</th>
+                <th>Energi<br>(kkal)</th>
+                <th>Karbo<br>(g)</th>
+                <th>Gula<br>(g)</th>
+                <th>Serat<br>(g)</th>
+                <th>Protein<br>(g)</th>
+                <th>Lemak<br>(g)</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="tabelAsupanBody">
+              <!-- Diisi oleh JS -->
+            </tbody>
+            <tfoot>
+              <tr class="total-row">
+                <td>Total</td>
+                <td id="totalGram">0</td>
+                <td id="totalEnergi">0</td>
+                <td id="totalKarbo">0</td>
+                <td id="totalGula">0</td>
+                <td id="totalSerat">0</td>
+                <td id="totalProtein">0</td>
+                <td id="totalLemak">0</td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <!-- KOTAK RINGKASAN TARGET vs ASUPAN -->
+        <div class="grid-4 top-gap">
+          <div class="result-box">
+            <div class="result-label">Kalori</div>
+            <div class="result-value" id="progressKalori">0 / 0 kkal</div>
+          </div>
+          <div class="result-box">
+            <div class="result-label">Protein</div>
+            <div class="result-value" id="progressProtein">0 / 0 g</div>
+          </div>
+          <div class="result-box">
+            <div class="result-label">Lemak</div>
+            <div class="result-value" id="progressLemak">0 / 0 g</div>
+          </div>
+          <div class="result-box">
+            <div class="result-label">Karbohidrat</div>
+            <div class="result-value" id="progressKarbo">0 / 0 g</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="help-text">
+      Target kalori dan makro diambil dari halaman <strong>Perhitungan</strong>.
+      Lakukan perhitungan terlebih dahulu agar angka target tidak 0.
+    </p>
+  </section>
+</main>
+
+<footer class="footer">
+  &copy; 2025 Gizalyze. Tracking asupan harian.
+</footer>
+
+<!-- JS UTAMA -->
+<script src="script.js"></script>
+</body>
+</html>
